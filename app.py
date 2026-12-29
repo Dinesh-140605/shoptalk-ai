@@ -21,46 +21,219 @@ def html(block):
     st.markdown(one_line, unsafe_allow_html=True)
 
 
+
 # ========== 2. CUSTOM DESIGN ==========
 
 html("""
 <style>
+
+/* Main application background */
 [data-testid="stAppViewContainer"] {
-    background: linear-gradient(135deg, #080D1A 0%, #10182B 55%, #111827 100%);
+    background: linear-gradient(
+        135deg,
+        #080D1A 0%,
+        #10182B 55%,
+        #111827 100%
+    ) !important;
     color: #F1F5F9;
 }
-[data-testid="stHeader"] { background: transparent; }
-.block-container { max-width: 1450px; padding-top: 3.5rem; padding-bottom: 3rem; }
-[data-testid="stSidebar"] { background: #0B1220; border-right: 1px solid #243047; }
-[data-testid="stSidebar"] * { color: #E2E8F0; }
-h1, h2, h3 { color: #F8FAFC !important; }
-p, label { color: #CBD5E1; }
+
+/* Header */
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Main content */
+.block-container {
+    max-width: 1450px;
+    padding-top: 3.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #0B1220 !important;
+    border-right: 1px solid #243047;
+}
+
+[data-testid="stSidebar"] * {
+    color: #E2E8F0;
+}
+
+/* Text */
+h1, h2, h3 {
+    color: #F8FAFC !important;
+}
+
+p, label {
+    color: #CBD5E1;
+}
+
+/* Buttons */
 .stButton > button {
-    border: 1px solid #334155; border-radius: 12px; background: #172338;
-    color: #E2E8F0; padding: 0.65rem 1rem; transition: all 0.2s ease;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: #172338;
+    color: #E2E8F0;
+    padding: 0.65rem 1rem;
+    transition: all 0.2s ease;
 }
-.stButton > button:hover { border-color: #22D3EE; color: #22D3EE; background: #1B3045; }
+
+.stButton > button:hover {
+    border-color: #22D3EE;
+    color: #22D3EE;
+    background: #1B3045;
+}
+
+/* Chat input */
 [data-testid="stChatInput"] {
-    border: 1px solid #334155; border-radius: 16px; background: #172338;
+    background: #172338 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
 }
+
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    color: #F8FAFC !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+/* Chat messages */
 [data-testid="stChatMessage"] {
-    border: 1px solid #26364D; border-radius: 16px; background: #131E30;
-    padding: 1rem; margin-bottom: 0.8rem;
+    border: 1px solid #26364D;
+    border-radius: 16px;
+    background: #131E30;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
 }
+
+/* Data tables */
 [data-testid="stDataFrame"] {
-    border: 1px solid #334155; border-radius: 12px; overflow: hidden;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
 }
+
+/* Expanders */
 [data-testid="stExpander"] {
-    border: 1px solid #334155; border-radius: 12px; background: #131E30;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: #131E30;
 }
+
+/* Download button */
 .stDownloadButton > button {
     background: linear-gradient(90deg, #0891B2, #6366F1);
-    color: white; border: none; border-radius: 10px; font-weight: 600;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
 }
-hr { border-color: #26364D; }
+
+/* ==========================================
+   BOTTOM CHAT AREA - UNIFORM NAVY BACKGROUND
+========================================== */
+
+[data-testid="stBottom"] {
+    background: linear-gradient(
+        135deg,
+        #080D1A 0%,
+        #10182B 55%,
+        #111827 100%
+    ) !important;
+
+    border-top: 1px solid #26364D !important;
+    box-shadow: none !important;
+}
+
+/* Bottom inner container */
+[data-testid="stBottom"] > div {
+    background: transparent !important;
+}
+
+/* Bottom chat wrapper */
+[data-testid="stBottom"] [data-testid="stChatInput"] {
+    background: #172338 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+/* Remove extra bottom overlay */
+[data-testid="stBottom"]::before {
+    background: transparent !important;
+}
+
+/* Divider */
+hr {
+    border-color: #26364D;
+}
+
+/* Footer */
+footer {
+    visibility: hidden;
+}
+
+/* =========================================
+   SHOP TALK - MATCH CHAT BOX WITH THEME
+========================================= */
+
+/* Overall bottom area */
+[data-testid="stBottom"] {
+    background: #0B1220 !important;
+    border-top: 1px solid #26364D !important;
+}
+
+/* Main chat input box */
+[data-testid="stChatInput"] {
+    background: #10182B !important;
+    background-color: #10182B !important;
+    border: 1px solid #334155 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+/* All internal wrappers */
+[data-testid="stChatInput"] form,
+[data-testid="stChatInput"] div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+    background: #10182B !important;
+    background-color: #10182B !important;
+    box-shadow: none !important;
+}
+
+/* Actual input */
+[data-testid="stChatInput"] textarea {
+    background: #10182B !important;
+    background-color: #10182B !important;
+    color: #F8FAFC !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Placeholder */
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+/* Focus border */
+[data-testid="stChatInput"]:focus-within {
+    border: 1px solid #22D3EE !important;
+}
+
+/* Bottom container transparency */
+[data-testid="stBottom"] > div {
+    background: transparent !important;
+}
+
+
 </style>
 """)
-
 
 # ========== 3. HEADER ==========
 
