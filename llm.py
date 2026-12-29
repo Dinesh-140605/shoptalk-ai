@@ -1,4 +1,3 @@
-
 import json
 import urllib.request
 from datetime import date
@@ -26,7 +25,12 @@ Rules:
 - Order status is 'delivered', 'shipped' or 'cancelled'.
 - Revenue or sales = SUM(order_items.quantity * order_items.unit_price)
   for delivered orders only.
+  Revenue is always available: JOIN order_items with orders on order_id.
 - "How many orders" counts all statuses unless the user names one.
+- Count orders from the orders table. For orders from a city, JOIN orders
+  with customers. Never count customers when the question asks for orders.
+- "Orders by status" or "orders by city" means a count for each group,
+  so use COUNT(*) with GROUP BY. Do not list every order.
 - A follow-up such as "and for Coimbatore?" keeps the previous question
   and changes only the part mentioned.
 
@@ -34,6 +38,15 @@ Examples:
 
 Q: How many customers are from Salem?
 {{"action": "sql", "sql": "SELECT COUNT(*) AS customers FROM customers WHERE city = 'Salem'", "message": ""}}
+
+Q: How many orders came from Salem?
+{{"action": "sql", "sql": "SELECT COUNT(*) AS total_orders FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.city = 'Salem'", "message": ""}}
+
+Q: What are the total sales?
+{{"action": "sql", "sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'delivered'", "message": ""}}
+
+Q: Show orders by status
+{{"action": "sql", "sql": "SELECT status, COUNT(*) AS total_orders FROM orders GROUP BY status", "message": ""}}
 
 Q: Show me the best ones
 {{"action": "clarify", "sql": "", "message": "Best customers or best products, and by revenue or quantity?"}}
